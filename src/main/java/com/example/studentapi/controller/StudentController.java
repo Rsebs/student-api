@@ -3,7 +3,6 @@ package com.example.studentapi.controller;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,8 +19,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RestController
 @RequestMapping(path = "api/v1/students")
 public class StudentController {
-  @Autowired
   private StudentService studentService;
+
+  public StudentController(StudentService studentService) {
+    this.studentService = studentService;
+  }
 
   /**
    * Retrieves a list of all students in the database
@@ -51,7 +53,7 @@ public class StudentController {
    *         otherwise an empty Optional
    */
   @GetMapping("/{studentId}")
-  public Optional<Student> get(@PathVariable("studentId") Long studentId) {
+  public Optional<Student> show(@PathVariable Long studentId) {
     return studentService.getStudentById(studentId);
   }
 
@@ -62,7 +64,7 @@ public class StudentController {
    * @param studentId the ID of the student to update
    */
   @PutMapping("/{studentId}")
-  public void update(@RequestBody Student student, @PathVariable("studentId") Long studentId) {
+  public void update(@RequestBody Student student, @PathVariable Long studentId) {
     student.setId(studentId);
     studentService.saveOrUpdateStudent(student);
   }
@@ -73,7 +75,7 @@ public class StudentController {
    * @param studentId the ID of the student to delete
    */
   @DeleteMapping("/{studentId}")
-  public void destroy(@PathVariable("studentId") Long studentId) {
+  public void destroy(@PathVariable Long studentId) {
     studentService.deleteStudentById(studentId);
   }
 }
