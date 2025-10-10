@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RestController
 @RequestMapping(path = "api/v1/students")
 public class StudentController {
-  private StudentService studentService;
+  private final StudentService studentService;
 
   public StudentController(StudentService studentService) {
     this.studentService = studentService;
